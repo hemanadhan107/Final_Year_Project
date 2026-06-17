@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}User Login{% endblock %}
+
+{% block content %}
+ <div class="video-container">
+<video autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='videos/video1.mp4') }}" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="glass-card p-4">
+            <div class="text-center mb-4">
+                <h2 class="text-white"><i class="bi bi-box-arrow-in-right"></i> User Login</h2>
+                <p class="text-white-70">Access your flood prediction dashboard</p>
+            </div>
+            
+            <div class="glass-form">
+                <form method="POST" action="{{ url_for('login') }}">
+                    <div class="mb-3">
+                        <label class="form-label text-white-85">Email Address</label>
+                        <input type="email" class="form-control" name="email" required placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-white-85">Password</label>
+                        <input type="password" class="form-control" name="password" required placeholder="Enter your password">
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label text-white-70" for="rememberMe">Remember me</label>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-flood">
+                            <i class="bi bi-key"></i> Login to Dashboard
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-4 text-center">
+                    <p class="text-white-70">Don't have an account? 
+                        <a href="{{ url_for('register') }}" class="text-white fw-bold">Register here</a>
+                    </p>
+                    <p class="text-white-70">Administrator? 
+                        <a href="{{ url_for('admin_login') }}" class="text-white fw-bold">Admin Login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="glass-card p-3 mt-3 text-center">
+            <h6 class="text-white"><i class="bi bi-shield-check"></i> Secure Login</h6>
+            <p class="text-white-70 mb-0">Your data is protected with 256-bit encryption</p>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

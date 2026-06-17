@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="glass-card p-4">
+            <div class="text-center mb-4">
+                <h2 class="text-white"><i class="bi bi-shield-lock"></i> Admin Login</h2>
+                <p class="text-white-70">Administrator access for flood management</p>
+            </div>
+            
+            <div class="glass-form">
+                <form method="POST" action="{{ url_for('admin_login') }}">
+                    <div class="mb-3">
+                        <label class="form-label text-white-85">Admin Username</label>
+                        <select class="form-select" name="username" required>
+                            <option value="" style="color: black;">Select Admin Account</option>
+                            <option value="ns_admin" style="color: black;">Nagarjuna Sagar Admin</option>
+                            <option value="kalyani_admin" style="color: black;">Kalyani Dam Admin</option>
+                            <option value="srisailam_admin" style="color: black;">Srisailam Dam Admin</option>
+                            <option value="somasila_admin" style="color: black;">Somasila Dam Admin</option>
+                            <option value="prakasam_admin" style="color: black;">Prakasam Barrage Admin</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-white-85">Password</label>
+                        <input type="password" class="form-control" name="password" value="admin123" required>
+                        <small class="text-white-70">Default password: admin123</small>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning">
+                            <i class="bi bi-shield-check"></i> Admin Login
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-4 text-center">
+                    <p class="text-white-70">Regular user? 
+                        <a href="{{ url_for('login') }}" class="text-white fw-bold">User Login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+              </div>
+    </div>
+</div>
+{% endblock %}  

@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}User Registration{% endblock %}
+
+{% block content %}
+
+<div class="video-container">
+<video autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='videos/video1.mp4') }}" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+    
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="glass-card p-4">
+            <div class="text-center mb-4">
+                <h2 class="text-white"><i class="bi bi-person-plus"></i> User Registration</h2>
+                <p class="text-white-70">Create your account to access flood prediction features</p>
+            </div>
+            
+            <div class="glass-form">
+                <form method="POST" action="{{ url_for('register') }}">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-white-85">Full Name *</label>
+                            <input type="text" class="form-control" name="name" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label text-white-85">Email Address *</label>
+                            <input type="email" class="form-control" name="email" required placeholder="example@email.com">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label text-white-85">Phone Number *</label>
+                            <input type="tel" class="form-control" name="phone" pattern="[0-9]{10}" required placeholder="10 digits only">
+                            <small class="text-white-70">10 digits only</small>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label text-white-85">City *</label>
+                            <select class="form-select" name="city" required>
+                                <option value="">Select Your City</option>
+                                {% for admin_id, info in admins.items() %}
+                                <option value="{{ info.city }}" style="color:black">{{ info.city }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label text-white-85">Preferred Language *</label>
+                            <select class="form-select" name="language" required >
+                                <option value="" >Select Language</option>
+                                <option value="English" style="color:black">English</option>
+                                <option value="Telugu" style="color:black">Telugu</option>
+                                <option value="Hindi" style="color:black">Hindi</option>
+                                <option value="Tamil" style="color:black">Tamil</option>
+                                <option value="Kannada" style="color:black">Kannada</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label text-white-85">Password *</label>
+                            <input type="password" class="form-control" name="password" required placeholder="Create password">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label class="form-label text-white-85">Confirm Password *</label>
+                            <input type="password" class="form-control" name="confirm_password" required placeholder="Confirm password">
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-flood">
+                            <i class="bi bi-check-circle"></i> Register Account
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-4 text-center">
+                    <p class="text-white-70">Already have an account? 
+                        <a href="{{ url_for('login') }}" class="text-white fw-bold">Login here</a>
+                    </p>
+                    <p class="text-white-70">Are you an administrator? 
+                        <a href="{{ url_for('admin_login') }}" class="text-white fw-bold">Admin Login</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="glass-card p-3 mt-3">
+            <h6 class="text-white"><i class="bi bi-info-circle"></i> Why Register?</h6>
+            <ul class="text-white-70 mb-0">
+                <li>Get personalized flood alerts for your city</li>
+                <li>Access real-time water level data</li>
+                <li>Receive emergency notifications</li>
+                <li>View historical flood patterns</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h3 class="mb-0"><i class="bi bi-speedometer2"></i> Admin Dashboard</h3>
+            </div>
+            <div class="card-body">
+                <h4>Welcome, {{ admin_name }}!</h4>
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="card text-white bg-primary">
+                            <div class="card-body text-center">
+                                
+                                 <h5>{{ total_users }}</h5>
+                                <p>Registered Users</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-success">
+                            <div class="card-body text-center">
+                                <h5>{{ city }}</h5>
+                                <p>City</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-info">
+                            <div class="card-body text-center">
+                                <h5>{{ dam }}</h5>
+                                <p>Dam</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-danger">
+                            <div class="card-body text-center">
+                                <h5>Admin</h5>
+                                <p>Administrator</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0"><i class="bi bi-people-fill"></i> Users in {{ city }}</h4>
+            </div>
+            <div class="card-body">
+                {% if users %}
+                <div class="table-responsive">
+
+                    <div class="card mt-4">
+  <div class="card-header bg-info text-white">
+    <h5 class="mb-0"><i class="bi bi-megaphone-fill"></i> Broadcast message to {{ city }} users</h5>
+  </div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('admin_broadcast') }}">
+      <div class="mb-3">
+        <label class="form-label">Message</label>
+        <textarea name="message" rows="3" class="form-control"
+                  placeholder="Type important alert or information for all users in this city" style="background-color: #de0f54;"></textarea>
+      </div>
+      <button type="submit" class="btn btn-flood btn-sm">
+        Send email to all users
+      </button>
+    </form>
+  </div>
+</div>
+
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Language</th>
+                                <th>Registered Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+<tr>
+  <td>{{ user.id }}</td>
+  <td>{{ user.name }}</td>
+  <td>{{ user.email }}</td>
+  <td>{{ user.phone }}</td>
+  <td>{{ user.language }}</td>
+  <td>Today</td>
+  <td>
+    <form method="post"
+          action="{{ url_for('admin_delete_user', user_id=user.id) }}"
+          onsubmit="return confirm('Delete this user?');">
+      <button type="submit" class="btn btn-sm btn-danger">
+        <i class="bi bi-trash"></i>
+      </button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    No users registered in {{ city }} yet.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

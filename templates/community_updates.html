@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Community Updates{% endblock %}
+
+{% block content %}
+<!-- Video Background -->
+    <div class="video-container">
+        <!-- Home page will have different video -->
+        
+        <video autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='videos/video1.mp4') }}" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+        
+        <!-- <div class="video-overlay"></div> -->
+    </div>
+
+<div class="row">
+  <div class="col-md-8 offset-md-2">
+    <div class="card mt-4">
+      <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0"><i class="bi bi-chat-dots"></i> Community Updates – {{ user.city }}</h5>
+      </div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('add_community_post') }}">
+          <div class="mb-2">
+            <textarea name="content" rows="2" class="form-control"
+                      placeholder="Share important info, observations, or tips for your community" style="background-color: black;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-flood btn-sm">
+            Post update
+          </button>
+        </form>
+
+        <hr>
+
+        {% if posts %}
+          <div style="max-height: 400px; overflow-y: auto;">
+            {% for p in posts %}
+              <div class="mb-3">
+                <small class="text-muted">
+    {{ p.ist_time.strftime('%d %b %Y, %I:%M %p') }} IST
+</small>
+
+                <p class="mb-1">{{ p.content }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">No community messages yet. Be the first to post.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

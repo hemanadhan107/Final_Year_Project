@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard{% endblock %}
+{% block content %}
+{% if risk_info %}
+
+<div class="video-container">
+<video autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='videos/sky.mp4') }}" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+    </div>
+
+ 
+<div class="container mt-3">
+  <div class="row">
+    <div class="col-12">
+      {% if risk_info.level == 'Low' %}
+        <div class="alert alert-success text-center" role="alert" style="background-color: rgb(71, 219, 71);border-radius: 20px;">
+          <h4 class="mb-1">✅ Low Flood Risk</h4>
+          <p class="mb-0"> {% for s in risk_info.message.split('.') %}
+  {% if s.strip() %}
+    <p>{{ s.strip() }}.</p>
+  {% endif %}
+{% endfor %}
+</p>
+        </div>
+         <div>.</div>
+      {% elif risk_info.level == 'Medium' %}
+        <div class="alert alert-warning text-center" role="alert" style="background-color:hsl(60, 76%, 50%);border-radius: 20px;">
+          <h4 class="mb-1">⚠️ Moderate Flood Risk</h4>
+          <p class="mb-0">
+             {% for s in risk_info.message.split('.') %}
+  {% if s.strip() %}
+    <p>{{ s.strip() }}.</p>
+  {% endif %}
+{% endfor %}
+
+        </p>
+        </div>
+         <div>.</div>
+      {% elif risk_info.level == 'High' %}
+        <div class="alert alert-danger text-center" role="alert" style="background-color: #cb656f;color:rgb(247, 244, 244);border-radius: 20px;">
+          <h4 class="mb-1">🚨 High Flood Risk</h4>
+          <p class="mb-0"> {% for s in risk_info.message.split('.') %}
+  {% if s.strip() %}
+    <p>{{ s.strip() }}.</p>
+  {% endif %}
+{% endfor %}
+</p>
+        </div>
+         <div>.</div>
+      {% elif risk_info.level == 'Critical' %}
+      
+
+        <div class=" text-center" style="border: 5px solid #742c38;background-color: rgb(127, 10, 10);color:white;border-radius: 20px;">
+          <h4 class="mb-1">🛑 Critical Flood Risk</h4>
+          <p class="mb-0"> 
+          {% for s in risk_info.message.split('.') %}
+  {% if s.strip() %}
+    <p>{{ s.strip() }}.</p>
+  {% endif %}
+{% endfor %}
+
+        </p>
+        
+
+      </div>
+
+      <div>.</div>
+        
+      {% else %}
+        <div class="alert alert-secondary text-center" role="alert">
+          <h4 class="mb-1">ℹ️ Risk Level Unknown</h4>
+          <p class="mb-0">{{ risk_info.message }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card mb-4">
+      <div class="card-header bg-info text-white">
+        <h4 class="mb-0"><i class="bi bi-person-circle"></i> Profile</h4>
+      </div>
+        <div class="card-body" style="background-color: rgb(85, 52, 76);color: aliceblue;">
+    <p class="mb-1"><strong>{{ user.name }}</strong></p>
+    <p class="mb-1"><i class="bi bi-envelope"></i> {{ user.email }}</p>
+    <p class="mb-1"><i class="bi bi-telephone"></i> {{ user.phone }}</p>
+    <p class="mb-1"><i class="bi bi-geo-alt"></i> {{ user.city }}</p>
+    <p class="mb-3"><i class="bi bi-translate"></i> {{ user.language }}</p>
+
+    <form method="post" action="{{ url_for('update_profile') }}">
+      <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="emailAlertsSwitch"
+               name="email_alerts" {% if user.email_alerts %}checked{% endif %}>
+        <label class="form-check-label" for="emailAlertsSwitch">
+          Email notifications for High / Critical risk
+        </label>
+      </div>
+      <button type="submit" class="btn btn-flood btn-sm mt-2">
+        Save notification setting
+      </button>
+    </form>
+  </div>
+
+    </div>
+
+    {% set level = risk_info.level | lower if risk_info.level else "" %}
+
+<div class="card shadow-lg border-0 rounded-4" style="height:49%;text-align:center;">
+  <div class="card-body  rounded-4 center
+    {% if level == 'low' %}
+      bg-success text-white
+    {% elif level == 'medium' %}
+      bg-warning-subtle text-dark
+    {% elif level == 'high' %}
+      bg-danger text-white
+    {% elif level == 'critical' %}
+      text-white critical-bg
+    {% else %}
+      bg-secondary text-white
+    {% endif %}
+  " style="padding-top:20%;">
+
+    {% if level == 'low' %}
+      <i class="bi bi-check-circle fs-1 mb-2"></i>
+    {% elif level == 'medium' %}
+      <i class="bi bi-exclamation-circle fs-1 mb-2"></i>
+    {% elif level == 'high' %}
+      <i class="bi bi-shield-exclamation fs-1 mb-2"></i>
+    {% elif level == 'critical' %}
+      <i class="bi bi-exclamation-octagon fs-1 mb-2"></i>
+    {% else %}
+      <i class="bi bi-info-circle fs-1 mb-2"></i>
+    {% endif %}
+
+    <h6 class="text-uppercase fw-semibold mb-1" >Predicted Risk Level</h6>
+
+    {% if risk_info.level %}
+      <h2 class="fw-bold">{{ risk_info.level }}</h2>
+    {% else %}
+      <p>No risk information available.</p>
+    {% endif %}
+  </div>
+</div>
+
+  </div>
+
+  <div class="col-md-8" >
+    <div class="card mb-4" style="background-color: rgb(210, 131, 12);">
+      <div class="card-header bg-primary text-white" style="background-color: blue;">
+        <h4 class="mb-0"><i class="bi bi-water"></i> Dam Information</h4>
+      </div>
+     <div class="card-body dam-body" style="background-color: rgb(3, 43, 52);color: blanchedalmond;padding: 45px;">
+  {% if dam_status %}
+  <div class="mb-3" style="color: white;">
+    <h5 class="mb-1">🏞️ {{ dam_status['Dam_Name'] }}</h5>
+    <span class="" style="padding:4px;border-radius: 5px;color: white;"><i class="bi bi-geo-alt"></i> {{ dam_status['City'] }}</span>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-md-4">
+      <div class="dam-tile">
+        <div class="dam-label">💧 Storage</div>
+        <div class="dam-main">
+          {{ dam_status['Current Storage (TMC)'] }} TMC
+        </div>
+        <div class="dam-sub">
+          Max {{ dam_status['Max Storage (TMC)'] }} TMC
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="dam-tile">
+        <div class="dam-label">📏 Level</div>
+        <div class="dam-main">
+          {{ dam_status['Current Level (Metre)'] }} m
+        </div>
+        <div class="dam-sub">
+          Max {{ dam_status['Max Level (Metre)'] }} m
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="dam-tile">
+        {% set cur = dam_status['Current Storage (TMC)']|float(0) %}
+        {% set maxs = dam_status['Max Storage (TMC)']|float(1) %}
+        {% if maxs > 0 %}
+          {% set pct = ((cur / maxs) * 100)|round(1) %}
+        {% else %}
+          {% set pct = 'N/A' %}
+        {% endif %}
+        <div class="dam-label">📊 Fill level</div>
+        <div class="dam-main">{{ pct }}%</div>
+        <div class="dam-sub">Reservoir capacity used</div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+    <p class="mb-0">Dam status is currently unavailable for your city.</p>
+  {% endif %}
+</div>
+
+    </div>
+
+    <div class="card">
+  <div class="card-header bg-success text-white">
+    <h4 class="mb-0"><i class="bi bi-cloud-sun"></i> Current Weather</h4>
+  </div>
+  <div class="card-body weather-body">
+    {% if weather %}
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <div class="weather-tile">
+            <div class="weather-label">🌡️ Temperature</div>
+            <div class="weather-main">{{ weather.temperature }}°C</div>
+            <div class="weather-sub">Feels like {{ weather.feels_like }}°C</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="weather-tile">
+            <div class="weather-label">💧 Humidity</div>
+            <div class="weather-main">{{ weather.humidity }}%</div>
+            <div class="weather-sub">Relative humidity</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="weather-tile">
+            <div class="weather-label">🌧️ Rain (1h)</div>
+            <div class="weather-main">{{ weather.precipitation }} mm</div>
+            <div class="weather-sub">Last hour</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <div class="weather-tile">
+            <div class="weather-label">🌬️ Wind</div>
+            <div class="weather-main">{{ weather.wind_speed }} km/h</div>
+            <div class="weather-sub">Dir {{ weather.wind_dir }}°</div>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <p>Weather information is not available at the moment.</p>
+    {% endif %}
+  </div>
+</div>
+  </div>
+</div>
+
+
+
+<div class="card mt-4">
+  <div class="card-header bg-dark text-white">
+    <h5 class="mb-0"><i class="bi bi-shield-check"></i> Safety Recommendations</h5>
+  </div>
+  <div class="card-body">
+    {% if risk_info.level == 'Low' %}
+      <ul class="mb-0">
+        <li>Keep an emergency kit ready with water, food, torch and important documents.</li>
+        <li>Save helpline numbers of local authorities and dam administration.</li>
+        <li>Stay informed through this dashboard and official weather alerts.</li>
+      </ul>
+    {% elif risk_info.level == 'Medium' %}
+      <ul class="mb-0">
+        <li>Review evacuation routes to higher ground from your home and workplace.</li>
+        <li>Move valuables and important documents to upper floors or shelves.</li>
+        <li>Avoid parking vehicles in low-lying or riverside areas.</li>
+      </ul>
+    {% elif risk_info.level == 'High' %}
+      <ul class="mb-0">
+        <li>Prepare a small “go-bag” with clothes, medicines and documents in case you must leave quickly.</li>
+        <li>Keep family members informed about a common meeting point on higher ground.</li>
+        <li>Avoid travelling through areas that are known to flood; do not attempt to cross fast water.</li>
+      </ul>
+    {% elif risk_info.level == 'Critical' %}
+      <ul class="mb-0">
+        <li>Follow evacuation instructions from authorities immediately; do not wait for water to rise.</li>
+        <li>Turn off electricity and gas at the main switch if told it is safe to do so.</li>
+        <li>Never walk or drive through floodwater; move to higher floors or designated shelters.</li>
+      </ul>
+    {% else %}
+      <ul class="mb-0">
+        <li>Keep your contact details updated so you can receive alerts without delay.</li>
+        <li>Learn safe routes to nearby high ground and local shelters.</li>
+      </ul>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

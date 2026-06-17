@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Dataset Preview - Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-white"><i class="bi bi-database"></i> Dataset Preview</h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-light">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+    
+    <!-- Dataset Information Card -->
+    <div class="glass-card p-4 mb-4">
+        <h4 class="text-white mb-3"><i class="bi bi-info-circle"></i> Dataset Information</h4>
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <div class="bg-dark p-3 rounded text-center">
+                    <h5 class="text-white mb-1">{{ total_rows }}</h5>
+                    <p class="text-white-70 mb-0">Total Records</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="bg-dark p-3 rounded text-center">
+                    <h5 class="text-white mb-1">100</h5>
+                    <p class="text-white-70 mb-0">Displayed</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+    <div class="bg-dark p-3 rounded text-center">
+        <h5 class="text-white mb-1">{{ session['admin_city'] }}</h5>
+        <p class="text-white-70 mb-0">Your City</p>
+    </div>
+</div>
+<div class="col-md-3 mb-3">
+    <div class="bg-dark p-3 rounded text-center">
+        <h5 class="text-white mb-1">{{ session['admin_dam'] }}</h5>
+        <p class="text-white-70 mb-0">Your Dam</p>
+    </div>
+</div>
+        </div>
+        
+        <p class="text-white-70 mb-0">
+            <strong>Date Range:</strong> {{ date_range }}<br>
+            <strong>Description:</strong> This dataset contains flood prediction features including water levels, rainfall, temperature, and derived features for monitoring dams across multiple cities.
+        </p>
+    </div>
+    
+    <!-- Dataset Table -->
+    <div class="glass-card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="text-white mb-0"><i class="bi bi-table"></i> Top 100 Records</h4>
+            <div>
+                
+                <a href="{{ url_for('admin_dataset') }}" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </a>
+            </div>
+        </div>
+        
+        <div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+            <table class="table table-dark table-hover">
+                <thead style="position: sticky; top: 0; z-index: 1;">
+                    <tr>
+                        {% for column in columns %}
+                        <th class="bg-dark">{{ column|replace('_', ' ')|title }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        {% for column in columns %}
+                        <td>
+    {% if column in ['date'] and row[column] %}
+        {{ row[column][:10] if row[column]|length > 10 else row[column] }}
+    {% elif column in ['water_level', 'rain_mm', 'temp_max_c', 'temp_min_c', 'wind_speed_max_ms'] %}
+        {% if row[column] is number %}
+            {{ "%.2f"|format(row[column]) }}
+        {% else %}
+            {{ row[column] }}
+        {% endif %}
+    {% else %}
+        {{ row[column] }}
+    {% endif %}
+</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="mt-3 text-white-70">
+            <small>
+                <i class="bi bi-exclamation-circle"></i> Showing first 100 of {{ total_rows }} records. 
+                Use download button for full dataset.
+            </small>
+        </div>
+    </div>
+    
+    <!-- Features Description -->
+    <div class="glass-card p-4 mt-4">
+        <h4 class="text-white mb-3"><i class="bi bi-list-check"></i> Features Description</h4>
+        <div class="row">
+            <div class="col-md-6">
+                <ul class="text-white-70">
+                    <li><strong>date:</strong> Observation date</li>
+                    <li><strong>storage:</strong> Water storage capacity (%)</li>
+                    <li><strong>water_level:</strong> Current water level (meters)</li>
+                    <li><strong>rain_mm:</strong> Rainfall in millimeters</li>
+                    <li><strong>temp_max_c / temp_min_c:</strong> Temperature range</li>
+                    <li><strong>wind_speed_max_ms:</strong> Maximum wind speed</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul class="text-white-70">
+                    <li><strong>water_level_lag1/3/7:</strong> Lagged water levels</li>
+                    <li><strong>rain_mm_lag1/3/7:</strong> Lagged rainfall values</li>
+                    <li><strong>water_level_change_1d/3d:</strong> Daily water level changes</li>
+                    <li><strong>rain_3d_sum / rain_7d_sum:</strong> Cumulative rainfall</li>
+                    <li><strong>rain_x_wind:</strong> Rainfall-wind interaction</li>
+                    <li><strong>temp_mean_c:</strong> Average temperature</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.table-dark {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+.table-dark th, .table-dark td {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(13, 110, 253, 0.2);
+}
+</style>
+{% endblock %}
